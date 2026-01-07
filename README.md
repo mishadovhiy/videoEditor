@@ -20,3 +20,4 @@ see in the file: https://github.com/mishadovhiy/videoEditor/blob/main/VideoEdito
 # Manual scroll - performs seek in the AVAsset
 https://github.com/mishadovhiy/videoEditor/assets/44978117/d41d54e6-267f-4e2a-a81f-2cd2d97d90ae
 
+about project: https://mishadovhiy.com/#videoEditor
