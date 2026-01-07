@@ -360,7 +360,11 @@ extension PrepareEditorModel {
             for instruction in composition.instructions as! [AVVideoCompositionInstruction] {
                 for layerInstruction in instruction.layerInstructions as! [AVMutableVideoCompositionLayerInstruction] {
                     let clonedLayerInstruction = layerInstruction.mutableCopy() as! AVMutableVideoCompositionLayerInstruction
-                    
+                    #warning("fixed rotation")
+                    //should apply on button press (now works only on export with calayer)
+//                    let transform = CGAffineTransform(translationX: size.height, y: 0)
+//                            .rotated(by: .pi / 2)
+//                    clonedLayerInstruction.setTransform(transform, at: .zero)
                     layerInstructions.append(clonedLayerInstruction)
                 }
             }
@@ -368,6 +372,7 @@ extension PrepareEditorModel {
         print("svdcasdsc")
         let mainInstruction = AVMutableVideoCompositionInstruction()
         mainInstruction.timeRange = CMTimeRangeMake(start: .zero, duration: videoDuration ?? .zero)
+
         mainInstruction.layerInstructions = layerInstructions
         let vidLayer = CALayer()
         vidLayer.frame = .init(origin: .zero, size: size)

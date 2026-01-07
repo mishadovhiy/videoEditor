@@ -20,7 +20,6 @@ struct EditorVideoLayer {
         
     func videoComposition(assetTrack:[AVAssetTrack], overlayLayer: CALayer?, composition:AVMutableComposition) async -> (AVMutableVideoComposition, CALayer, CALayer)? {
         let tracks:[AVMutableCompositionTrack] = composition.tracks(withMediaType: .video)
-        
         overlayLayer?.isGeometryFlipped = true
         let firstTrack = tracks.first(where: {$0.naturalSize.width != 0})
         let instraction = await videoInstractions(track: firstTrack!, overlayLayer: overlayLayer, composition: composition)
